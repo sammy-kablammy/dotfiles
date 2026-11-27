@@ -96,13 +96,13 @@ function UpdateNoteTitles()
         if start_idx then
             local filename = notes_dir .. string.sub(line, start_idx, end_idx)
             local fd = io.open(filename, "r")
-            local title
-            if fd == nil then
-                title = "UNKNOWN NOTE :("
-            else
+            local title = "UNKNOWN NOTE :("
+            if fd ~= nil then
                 local full_title = fd:read("*l")
                 fd:close()
-                title = string.sub(full_title, 3) -- (remove "# ")
+                if full_title ~= nil then
+                    title = string.sub(full_title, 3) -- (remove "# ")
+                end
             end
             local ns_id = vim.api.nvim_create_namespace("markdown_link_note_title")
             vim.api.nvim_buf_set_extmark(0, ns_id, linenum - 1, end_idx, {
