@@ -60,10 +60,13 @@
     mark-conflicts-as-resolved = "!f() { git ls-files --unmerged --format '%(path)' | uniq | xargs -d '\n' 'git-add'; }; f"
     edit-staged = "!f() { git diff --name-only --staged | xargs -d '\n' $EDITOR; }; f"
     f = "fetch"
+    ec = "edit-conflicts"
+    em = edit-modified
     fq = "fetch --quiet"
     fp = "fetch --prune"
     fs = "!f() { git fetch && git status --short --branch; }; f"
     fst = "!f() { git fetch && git status; }; f"
+    fst2 = "!git fetch && git status" # TODO remove unnecessary shell functions. Shell functions are only necessary when reading arguments.
     # see "PRETTY FORMATS" in git-log(1)
     get-time-last-touched = "log -1 --pretty='format:%ch'"
     h = "rev-parse HEAD"
