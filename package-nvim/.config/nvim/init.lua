@@ -123,7 +123,7 @@ require("sitelen")
 require("diagram")
 require("custom_semicolon_repeat") -- I think this might need to be required after all keymaps are created
 
-require("dymaxion-chronofile")
+-- require("dymaxion-chronofile")
 
 require("experimental/spellfile_updater")
 
