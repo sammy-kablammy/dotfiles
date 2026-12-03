@@ -4,6 +4,8 @@
 
 ################################################################################
 
+set -euo pipefail
+
 # this is a surprise tool that will help us later 🤓
 isYes() {
     test "$1" = "y" || test "$1" = "Y"
@@ -97,13 +99,10 @@ if isYes "$response"; then
 fi
 echo ""
 
-# we basically just need to do a detection of apt/dnf/nix, and have lists of
-# common package names for each
-#
-# should distinguish between dev environment (eza, batcat, find) and desktop
-# (ffmpeg, ytdlp, protonupqt)
-
+# suggested packages to install (not going to bother automating this, look up
+# the relevant package name)
 # tldr debian name is tealdeer
+# tree-sitter-cli
 
 font_install_dir="$HOME/.local/share/fonts/truetype/"
 read -p "-> Install fonts to $font_install_dir? " response
@@ -111,13 +110,12 @@ if isYes "$response"; then
     mkdir --verbose --parents "$font_install_dir"
     cp -t "$font_install_dir" fonts/*.ttf
 fi
+echo ""
 
 # **** install neovim ****
-# TODO could probably make a nix package for the version of nvim currently used in my dotfiles ❄
-read -p "-> Install Neovim? " response
+read -p "-> Install Neovim? (debian only)" response
 neovim_checkout_dir="$HOME/checkouts/testneovim"
 if isYes "$response"; then
-    # TODO don't hardcode apt here
     sudo apt install -y ninja-build gettext cmake curl build-essential
     # sudo dnf -y install ninja-build cmake gcc make gettext curl glibc-gconv-extra git
     mkdir --verbose --parents "$neovim_checkout_dir"
@@ -128,21 +126,20 @@ if isYes "$response"; then
 fi
 echo ""
 
-echo "-> Don't forget to add 'Defaults !tty_tickets' to /etc/sudoers."
-echo "-> Also 'Defaults timestamp_timeout=5' (minutes) if you want to change it later"
-echo "   (I don't know how to automate this)"
+echo "-> To make sudo carry over across shells, add 'Defaults !tty_tickets' to /etc/sudoers."
+echo "   Also 'Defaults timestamp_timeout=5' (measured in minutes) to change the timeout."
+echo "   (enter to continue)"
+read
 
-# TODO remember to create .env file for obs-save-replay. it needs a password.
-# you can use 'read -p' for this
+echo "-> If using a graphical OS, follow instructions in obs-save-replay to configure OBS"
+echo "   (enter to continue)"
+read
 
 # TODO edit existing .bashrc and remove things as necessary (I know history
 # needs to be changed, for example). Or just copy the existing bashrc to a
 # .old_bashrc
 
 # TODO copy example ssh config to .ssh and maybe do some other stuff there
-
-# TODO need tree-sitter-cli for tree-sitter-manager to compile grammars or
-# something idk
 
 # TODO add step to set a simple crontab. just a basic backer-upper should be
 # enough.

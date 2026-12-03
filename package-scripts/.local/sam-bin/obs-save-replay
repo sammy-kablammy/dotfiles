@@ -1,8 +1,16 @@
 #!/bin/sh
 
-# get obs-cmd here https://github.com/grigio/obs-cmd
+# OBS instant replay akin to nvidia shadowplay
 
-# NOTE remember to set OBS_PASSWORD
+# I don't use this manually. Make an OS-level keymap (super-c) that runs this
+# script.
+#
+# Configure the OBS gui: go to Tools, then Websocket Server Settings, make sure
+# the websocket server is enabled and set the password
+#
+# NOTE remember to set OBS_PASSWORD in an env file here
 current_script_dir=$(dirname $(which $0))
 source "$current_script_dir/.env"
+
+# get obs-cmd here https://github.com/grigio/obs-cmd
 /home/sam/.local/bin/obs-cmd --websocket obsws://localhost:4455/$OBS_PASSWORD replay save
