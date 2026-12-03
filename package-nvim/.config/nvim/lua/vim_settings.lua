@@ -336,6 +336,7 @@ vim.filetype.add({
         ["bash"] = "sh",
         ["service"] = "systemd",
         ["mount"] = "systemd",
+        ["lang"] = "lang",
     },
     filename = {
         [".bashrc_after"] = "sh", -- Mayhaps should be bash instead of sh
