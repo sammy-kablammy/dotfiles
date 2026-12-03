@@ -3,8 +3,6 @@
 # TODO this only works with bash, why? why is echo broken with sh? I'm seeing a
 # literal "-en" in the output because of the echo -en commands
 
-# vim: ft=sh
-
 if [ -f Makefile ]; then
     echo "uhh... Makefile already exists, you probably don't want to overwrite it" >&2
     exit 1
@@ -19,3 +17,5 @@ main: main.c
 clean:
 	rm main
 EOL
+
+# vim: ft=sh
