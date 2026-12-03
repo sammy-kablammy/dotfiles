@@ -100,14 +100,11 @@ alias 'nvim-dev-fix-scuffed-build'="find $HOME/checkouts/neovim/ -name CMakeCach
 
 alias 'sudo-nvim'='sudo EDITOR=nvim visudo'
 
-# recall that in fzf, the {} represents the selected line
-alias 'fzfp'='fzf --preview="less {}"'
-# you can also search 'FIELD INDEX EXPRESSION' in fzf(1)
-# need to read man fzf more generally. for example how do i scroll the preview?
-# TODO pipe the git show into either bat or vimless and find a way to get colors
-fzfg3() {
+alias 'fzf-with-preview'='fzf --preview="less {}"'
+alias 'fzfp'='fzf-with-preview'
+fzf-git-commits() {
+    # see 'FIELD INDEX EXPRESSION' in fzf(1) for explanation of the "{1}"
     rev=$(git log --oneline --decorate --all | fzf --preview="git show {1}")
-    # rev=$(git log --oneline --decorate --all | fzf --ansi --preview="git show {1} | /usr/local/share/nvim/runtime/scripts/less.sh")
     rev=$(echo "$rev" | awk '{print $1}')
     if [ -z "$rev" ]; then
         return
