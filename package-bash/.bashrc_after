@@ -318,11 +318,10 @@ fi
 if [ -z "$TMUX" ]; then
     PS1="(no tmux) $PS1"
 fi
-# add OSC 133, indicating the end of a prompt (broken rn)
-# Note that nvim has a guide in :h terminal-osc133 for setting this up
-#
-# Broken in tmux right now but works in nvim terminal with [[ and ]]
-export PROMPT_COMMAND="printf '\033]133;A\007'; $PROMPT_COMMAND"
+
+# add OSC 133, indicating the end of a prompt,
+# nvim's :h terminal-osc133 explains this
+# export PROMPT_COMMAND="printf '\033]133;A\007'; $PROMPT_COMMAND"
 
 # TODO need bash completion of mn to match man, also reconcile manfzf with man and mn. what uses nvim and what uses default?
 # TODO you can just do apropos "" to list all manpages, no need to do the searchy wearchy thing
