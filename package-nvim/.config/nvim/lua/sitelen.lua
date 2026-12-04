@@ -22,6 +22,8 @@ local symbols = {
     "🥲 smiling crying | smile with tear",
     "🤢 gross | nauseous",
     "🤮 vomit | barf",
+    "🥳 party hat face",
+    "🎉 party | confetti",
     "😈 imp | demon",
     "🧠 brain",
     "🦝 raccoon | kijetesantakalu",
