@@ -304,7 +304,13 @@ if [ "$REMOTE" ]; then
     tmux set -g prefix C-space
 else
     export PROMPT_DIRTRIM=4
-    export PS1="\n\[\e[0;36m\]\w\[\e[0;37m\]$ \[\e[0m\]"
+    ANSI_CYAN="\[\e[0;36m\]"
+    ANSI_RESET="\[\e[0m\]"
+    PS1=""
+    PS1+="\n"
+    # PS1+="\t " # (time)
+    PS1+="$ANSI_CYAN\w\[\e[0;37m\]\$ $ANSI_RESET"
+    export PS1
     export PS2="> "
 fi
 
@@ -319,9 +325,10 @@ if [ -z "$TMUX" ]; then
     PS1="(no tmux) $PS1"
 fi
 
-# add OSC 133, indicating the end of a prompt,
-# nvim's :h terminal-osc133 explains this
-# export PROMPT_COMMAND="printf '\033]133;A\007'; $PROMPT_COMMAND"
+# OSC 133 represents a new prompt. tmux and nvim (:h terminal-osc133) can scroll
+# between these. must be part of PROMPT_COMMAND instead of PS1 because some bash
+# installations can break
+export PROMPT_COMMAND="printf '\033]133;A\007'; $PROMPT_COMMAND"
 
 # TODO need bash completion of mn to match man, also reconcile manfzf with man and mn. what uses nvim and what uses default?
 # TODO you can just do apropos "" to list all manpages, no need to do the searchy wearchy thing
