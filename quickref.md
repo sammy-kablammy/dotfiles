@@ -104,6 +104,12 @@ Use `<leader>?` to open quick reference
 
 ## tmux
 
+using tmux to learn about tmux
+- `<prefix>?` show builtin help screen (shows default keybinds)
+- `<prefix>C` show all keybinds (even if you've changed them)
+- `<prefix>/<key>` describe keybind (for example `<prefix>//` describes itself)
+- else see `man tmux`, it's very thorough
+
 I see basically no downside to be in tmux at all times. However, tmux default
 behavior makes it pretty easy to accidentally detach, e.g. if you close your
 terminal window. I do the following things to always stay attached:
@@ -114,6 +120,8 @@ terminal window. I do the following things to always stay attached:
   - `set -g detach-on-destroy off`
 - This in bashrc to create an annoying warning if you do somehow detach:
   - `if [ -z "$TMUX" ]; then PS1="(no tmux) $PS1"; fi`
+
+example tmux config file is found at /usr/share/doc/tmux/
 
 ## cat
 
@@ -211,8 +219,11 @@ use plain text.
 
 ## Makefiles
 
+- must use tabs instead of spaces
 - Use `make --warn-undefined-variables` when debugging makefiles.
 - Remember that environment variables become make variables.
+- `$@` contains all target names
+- `$^` contains all prerequisite names
 
 ```make
 # Default value for variable, can be overwritten like "VAR=hello make"
@@ -326,6 +337,7 @@ used interactively, not just for "goto definition" like ctags
 
 - list Listening Tcp ports `netstat -lt`
 - show mac address with `ifconfig`
+- `hostname -I` see ip address
 
 ## unix users, permissions, filesystem, stuff like that
 
