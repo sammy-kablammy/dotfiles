@@ -9,6 +9,9 @@ the eternal struggle to have the perfect nvim config
 
 --]]
 
+local profiling = require("experimental/profile")
+-- profiling.profile_start()
+
 local seconds, mseconds = vim.uv.gettimeofday()
 math.randomseed(mseconds)
 local function shitpost()
@@ -194,3 +197,5 @@ end
 -- vim.api.nvim_create_autocmd({ "BufWipeout" }, {
 --     callback = function() print"BufWipeout" end,
 -- })
+
+-- profiling.profile_end()
