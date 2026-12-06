@@ -9,7 +9,7 @@ the eternal struggle to have the perfect nvim config
 
 --]]
 
-local profiling = require("experimental/profile")
+local profiling = require("profile")
 -- profiling.profile_start()
 
 local seconds, mseconds = vim.uv.gettimeofday()
