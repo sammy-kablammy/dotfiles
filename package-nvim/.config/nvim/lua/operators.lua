@@ -26,3 +26,12 @@ filetype_create_listify_keymaps = function()
 end
 
 -- gll on empty line currently errors. it shouldn't
+
+function _custom_operator_func_sort()
+    vim.cmd("'[,']sort")
+end
+vim.keymap.set("n", "gs", function()
+    vim.o.operatorfunc = "v:lua._custom_operator_func_sort"
+    vim.api.nvim_feedkeys("g@", "n", false)
+end, { desc = "sort (operator)" })
+vim.keymap.set("x", "gs", ":<c-u>'<,'> sort<cr>", { desc = "sort (visual mode operator)" })

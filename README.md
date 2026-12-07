@@ -194,7 +194,6 @@ should implement these one day. (or don't, see if i care 🙄)
   first checks a per-session cache file, and failing that invokes `:tag`.
 - g= should execute code. MiniOperators does this as an operator. stock nvim
   uses g== to run the code block under the cursor.
-  - MiniOperators also uses gs as a "sort" operator, could be coo
 
 Things to regularly check in on:
 - update readme
