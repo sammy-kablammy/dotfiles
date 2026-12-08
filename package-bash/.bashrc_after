@@ -2,75 +2,17 @@
 
 ################################################################################
 
-# link to this file at the bottom of the main bashrc:
-# if [ -f  $HOME/.bashrc_after ]; then
+# link to this file at the end of the main bashrc:
+# if [ -f $HOME/.bashrc_after ]; then
 #     source $HOME/.bashrc_after
 # fi
 
 # based bashpillers can do "exec bash" to reload this file.
 # (cringe version is "source $HOME/.bashrc")
 
-################################################################################
+############################ working with my scripts ###########################
 
-# TODO environment variables should be defined earlier, need to rethink ordering
-# in this file
-# I think a good order would be environment variables,
-# sets/shopts/binds/aliases/functions can really go in any order. But again try
-# to order by functionality not by implementation. Super common stuff like bash
-# settings, history, that all can go at the top. Experimental weirdness in the
-# middle. Work-specific near the bottom.
-export PATH=$HOME/.local/bin:$PATH
-export PATH=$HOME/.local/sam-bin:$PATH
-
-# remember you can 'alias -p' to list active aliases
-alias 'nv'='nvim'
-alias 'ls'='\ls --color=auto'
-alias 'll'='ls -lh'
-alias 'la'='ls -a'
-alias 'lt'='ls -lt'
-alias 'grep'='\grep --color=auto'
-alias 'egrep'='\egrep --color=auto'
-alias 'fgrep'='\fgrep --color=auto'
-# note: you can use cp -P to not follow symlinks. can significantly shorten copies, if that's what you mean to do
-alias 'cp'='cp -i'
-alias 'rm'='rm -i'
-alias 'mv'='mv -i'
-alias 'mkdir'='mkdir -p'
-alias 'em'='emacs -nw'
-alias 'ap'='apropos'
-alias 'fzfp'='fzf --preview="less {}"'
-alias 'hist'='history | sed "s/[0-9]\+//" | sed "s/^\s*//" | nvim +"set buftype=nofile"'
-alias 'sizema'='du -sh ./* | sort -h'
-alias 'peep'='nvim -R' # lol
-alias 'less'='less --LONG-PROMPT --ignore-case'
-# Do we need --clean? I would like colorscheme if possible
-alias "vimless"="nvim --clean +'runtime! scripts/less.vim'"
-# alias 'vimless'='/usr/local/share/nvim/runtime/scripts/less.sh --clean' # I believe this is the right location, though it might be in macros/ instead of scripts/
-alias 'vl'='vimless'
-alias 'py'='python3'
-alias 'python'='python3'
-alias 'bt'='bluetoothctl'
-alias 'xc'='xclip -selection clipboard -rmlastnl'
-alias 'm'='make --silent'
-alias 'wat'='watch -ctn 0.2'
-alias 'watls'='watch -ctn 0.2 ls --color=always'
-alias 'gr'='grep -i'
-alias 'pg'='pgrep -i'
-alias 'r'='rg --hidden --smart-case' # could find a better name for this
-alias 'rgh'='rg --hidden --smart-case'
-alias 'rga'='rg --no-ignore --hidden -i' # 'ripgrep all', could also do 'rg -uu'
-# alias 'tldr'='tldr --theme base16'
-alias 's'='sessionizer'
-alias 'ol'='ollama run llama3.1'
-alias 'gccw'='gcc -Wall -Werror -Wextra -g -fsanitize=address,undefined,leak'
-alias 'aout'='./a.out'
-alias "gt"="go test ./... | sed 's/^ok/\o033[32mOK\o033[0m/; s/^FAIL/\o033[31mFAIL\o033[0m/'" # like "go test" but with colorized output
-alias "dps"="docker ps -as"
-alias 'mkx'='chmod ugo+x'
-alias 'devicetree-decompile'='dtc -I dtb -O dts'
-alias 'k'='kubectl'
-alias 'gensecret'='openssl rand -hex 32'
-
+export PATH="$HOME/.local/sam-bin:$PATH"
 edit-script() {
     $EDITOR $(which $*)
 }
@@ -81,26 +23,79 @@ cat-script() {
 }
 complete -c cat-script
 
-alias 'nvim-dev'="$HOME/checkouts/neovim/build/bin/nvim --clean"
-# You need to do some combination of make clean, delete these files, and maybe
-# `cmake -S . -B build` if it complains about not being able to find the cache
-alias 'nvim-dev-fix-scuffed-build'="find $HOME/checkouts/neovim/ -name CMakeCache.txt"
+mkdir -p "$HOME/.local/bin"
+export PATH="$HOME/.local/bin:$PATH"
 
+############################# aliases and functions ############################
+
+alias 'cp'='cp -i'
+alias 'rm'='rm -i'
+alias 'mv'='mv -i'
+alias 'mkdir'='mkdir -p'
+alias 'ls'='\ls --color=auto'
+alias 'll'='ls -lh'
+alias 'la'='ls -a'
+alias 'lt'='ls -lt'
+alias 'grep'='\grep --color=auto'
+alias 'egrep'='\egrep --color=auto'
+alias 'fgrep'='\fgrep --color=auto'
+# ok these are less used, keeping them around because why not
+alias 'gr'='grep -i'
+alias 'rga'='rg --no-ignore --hidden -i' # 'ripgrep all', could also do 'rg -uu'
+alias 'ap'='apropos'
+alias 'em'='emacs -nw'
+alias 'peep'='nvim -R' # lol
+alias 'less'='less --LONG-PROMPT --ignore-case'
+alias 'py'='python3'
+alias 'python'='python3'
+alias 'bt'='bluetoothctl'
+alias 'xc'='xclip -selection clipboard -rmlastnl'
+alias 'm'='make --silent'
+alias 'wat'='watch -ctn 0.2'
+alias 'watls'='watch -ctn 0.2 ls --color=always'
+alias 's'='sessionizer'
+alias 'gccw'='gcc -Wall -Werror -Wextra -g -fsanitize=address,undefined,leak'
+alias 'aout'='./a.out'
+# alias 'tldr'='tldr --theme base16' # (maybe broken, ig themes aren't always supported)
+alias 'mkx'='chmod ugo+x'
+alias "gt"="go test ./... | sed 's/^ok/\o033[32mOK\o033[0m/; s/^FAIL/\o033[31mFAIL\o033[0m/'" # like "go test" but with colorized output
+alias 'devicetree-decompile'='dtc -I dtb -O dts'
+alias "dps"="docker ps -as"
+alias 'k'='kubectl'
+alias 'gensecret'='openssl rand -hex 32'
 alias 'sudo-nvim'='sudo EDITOR=nvim visudo'
 
-alias 'fzf-with-preview'='fzf --preview="less {}"'
-alias 'fzfp'='fzf-with-preview'
-fzf-git-commits() {
-    # see 'FIELD INDEX EXPRESSION' in fzf(1) for explanation of the "{1}"
-    rev=$(git log --oneline --decorate --all | fzf --preview="git show {1}")
-    rev=$(echo "$rev" | awk '{print $1}')
-    if [ -z "$rev" ]; then
-        return
-    fi
-    git rev-parse "$rev"
+alias 'tarc'='tar czf'
+alias 'tarx'='tar xzfk'
+untarto() {
+    mkdir --parents "$1"
+    tar xzf "$2" -C "$1"
 }
 
-# alias 'ns'='nvim -S'
+is-installed() {
+    command -v $@ &>/dev/null
+}
+
+if is-installed nvim; then
+    # do we need --clean? i would like colorscheme if possible
+    alias "vimless"="nvim --clean +'runtime! scripts/less.vim'"
+else
+    # hopefully this path is right
+    alias 'vimless'='/usr/share/vim/vim92/' # I believe this is the right location, though it might be in macros/ instead of scripts/
+fi
+alias 'vl'='vimless'
+
+if is-installed exa; then
+    alias 'etree'='exa --tree'
+elif is-installed eza; then
+    alias 'etree'='eza --tree'
+fi
+
+if is-installed batcat; then
+    alias 'bat'='batcat'
+fi
+
+alias "lsvim"="ls *.vim" # (for vim sessionfiles)
 ns() {
     if [ $# -eq 0 ] && [ ! -f Session.vim ]; then
         echo "could not find Session.vim" >&2
@@ -109,44 +104,25 @@ ns() {
     nvim -S $@
 }
 complete -W '$(lsvim 2>/dev/null)' ns # search 'Programmable Completion' in bash(1)
-alias "lsvim"="ls *.vim" # for easily listing vim sessions
 
-alias 'tarc'='tar czf'
-alias 'tarx'='tar xzfk'
-# untarto() {
-#     mkdir --parents "$1"
-#     tar xzf "$2" -C "$1"
-# }
-
-alias 'c'='cd ../..'
-alias 'cc'='cd ../..'
-alias 'ccc'='cd ../../..'
-alias 'cccc'='cd ../../../..'
-
-if type "exa" &> /dev/null; then
-    alias 'etree'='exa --tree'
-fi
-if type "batcat" &> /dev/null; then
-    alias 'bat'='batcat'
-fi
-
-# don't overwrite files with the > redirect operator (use >| to forcefully redirect)
-set -o noclobber
+alias 'nvim-dev'="$HOME/checkouts/neovim/build/bin/nvim --clean"
+# You need to do some combination of make clean, delete these files, and maybe
+# `cmake -S . -B build` if it complains about not being able to find the cache
+alias 'nvim-dev-fix-scuffed-build'="find $HOME/checkouts/neovim/ -name CMakeCache.txt"
 
 # quickly simulate WSL with `tmux new-window -e WSL_DISTRO_NAME=Ubuntu`
 if [ -n "$WSL_DISTRO_NAME" ]; then
-    # Historically on WSL, I used the wslu package to get `wslview`, which is
-    # similar to xdg-open. But the version in apt is apparently broken or
-    # something? Just use explorer.exe instead. or better yet, don't use windows
+    # historically on WSL, i used the wslu package to get `wslview`, which is
+    # similar to xdg-open. but the version in apt is apparently broken or
+    # something? just use explorer.exe instead. or better yet, don't use windows
     alias 'xdg-open'='explorer.exe'
     alias 'delete-the-fucking-zone-identifiers-windows-you-stupid-piece-of-garbage'='rm -i *:Zone.Identifier'
-    # Fix 'Exec format error' from windows programs (like explorer.exe) on WSL:
-    # sudo -s and add this to crontab so you don't have to run this all the time
+    # fix 'Exec format error' from windows programs (like explorer.exe) on WSL:
     alias 'wsl-fix-bin'='sudo systemctl restart systemd-binfmt'
+    # (sudo -s and add this to crontab so you don't have to run it all the time)
 elif [ "$(uname)" = "Darwin" ]; then
     alias 'xdg-open'='open'
 fi
-alias 'x'='xdg-open'
 
 if [ "$(uname)" = "Darwin" ]; then
     if [ ! -r "$(brew --prefix)/etc/profile.d/bash_completion.sh" ]; then
@@ -158,6 +134,143 @@ if [ "$(uname)" = "Darwin" ]; then
     fi
     alias xargs=gxargs
 fi
+
+sc() {
+    xdg-open "https://www.shellcheck.net/wiki/SC$1"
+    # Also note that most docs are on their github:
+    # https://github.com/koalaman/shellcheck/wiki/Directive
+}
+# TODO why aren't we running shellcheck on this file?
+cppc() {
+    cppcheck --errorlist | grep -i $1
+}
+ddg() {
+    # xdg-open "https://duckduckgo.com/lite/?q=$@"
+    xdg-open "https://duckduckgo.com/?q=$@"
+}
+mdn() {
+    # this doesn't work lol 💀
+    xdg-open "https://developer.mozilla.org/en-US/search?q=$1"
+}
+ksearch() {
+    xdg-open "https://www.kernel.org/doc/html/latest/search.html?q=$1"
+}
+nixpkg() {
+    xdg-open "https://duckduckgo.com/?q=!nixpkg $@"
+}
+nixopt() {
+    xdg-open "https://search.nixos.org/options?channel=25.11&query=$1"
+}
+
+########################## navigating and cding around #########################
+
+# check the "shopt" command section in bash(1) for more fun stuff
+# typing a directory name will cd you into it
+shopt -s autocd
+# correct minor mistakes with cd. this doesn't appear to stack with autocd :(
+shopt -s cdspell
+
+mcd() { # (make and then cd into directory)
+    if [ $# -eq 1 ]; then
+        mkdir -p "$1"
+        cd "$1"
+    else
+        echo "Expected name of directory to make. Ex: 'mcd myproject'"
+    fi
+}
+
+alias 'c'='cd ../..'
+alias 'cc'='cd ../..'
+alias 'ccc'='cd ../../..'
+alias 'cccc'='cd ../../../..'
+
+# the classic "find | fzf" wombo combo
+SAM_F_MAX_DEPTH=5
+__f-implementation() {
+    if [ $# -eq 0 ]; then
+        f_starting_dir="."
+    else
+        f_starting_dir="$1"
+    fi
+    selected=$({
+        find "$f_starting_dir" \
+            -maxdepth "$SAM_F_MAX_DEPTH" \
+            -not -path "*/.git/*" \
+            -not -path "*/.stversions*" \
+            -not -name ".stfolder" \
+            2>/dev/null
+        # TODO this needs to be fixed so that f and F are properly differentiated, also depth and going across filesystems is weird
+        find "/mnt/sn570/kablam/" \
+            -maxdepth "$SAM_F_MAX_DEPTH" \
+            -not -path "*/.git/*" \
+            -not -path "*/.stversions*" \
+            -not -name ".stfolder" \
+            2>/dev/null
+        # more 'find' commands can go here
+    } | fzf --preview='test -d {} && ls {}; test -f {} && less {}' --preview-window=right,50%)
+    echo "$selected"
+}
+f () {
+    # TODO remove the $@ here, then test that. i don't use this functionality,
+    # and it's causing my m.2 drive to always appear, even in local 'f' searches
+    selected="$(__f-implementation $@)"
+    if [ -z "$selected" ]; then
+        return 1
+    fi
+    # use --dereference as to not mistreat symlinks as files
+    if [ "$(file --brief --dereference "$selected")" = "directory" ]; then
+        cd "$selected"
+    else
+        # eventually, it would be good to xdg-open any images, videos, and so on
+        nvim "$selected"
+    fi
+}
+alias F='f ~'
+
+#################################### history ###################################
+
+alias 'hist'='history | sed "s/[0-9]\+//" | sed "s/^\s*//" | nvim +"set buftype=nofile"'
+
+# infinite history (based on https://stackoverflow.com/a/19533853/19130514)
+export HISTSIZE=
+export HISTFILESIZE=
+# WARN: you must comment out the definitions of HISTSIZE and HISTFILESIZE in
+# your bashrc! otherwise some shells might clear history (for some reason).
+# because of this, it's good to change the history file, just to be safe:
+export HISTFILE=~/.bash_history_infinite
+export HISTTIMEFORMAT='(%F %T)  '
+# can we add the current directory and other useful information to
+# histtimeformat? perhaps git branch? would be useful for dymaxion chronofilification
+
+# share tmux history throughout all tmux panes/windows/sessions. see these posts:
+# https://stackoverflow.com/questions/12247777/share-history-between-panes-windows
+# https://web.archive.org/web/20170104092506/http://briancarper.net/blog/248.html
+# WARN: this is very dangerous if you mindlessly up arrow or ctrl-p to run the
+# previous command. the previous command will change underneath you because of
+# activity in other shells.
+#
+# export PROMPT_COMMAND="history -a; history -n; $PROMPT_COMMAND"
+#
+# actually i'm deciding this should be manual
+shopt -s histappend
+export PROMPT_COMMAND="history -a; $PROMPT_COMMAND" # (you can search for "history -a" in bash(1) and it'll work)
+bash-sync-history() {
+    history -n
+}
+
+# fun bash facts: with the default value of HISTCONTROL (ignoreboth), you can
+# run a command with a space at the front to prevent it from appearing in
+# history. this is handy for dangerous commands that you don't want to
+# accidentally reuse. here is is though in case it's not the default
+export HISTCONTROL=ignoreboth
+
+################################### keybinds ###################################
+
+# (see bind section in SHELL BUILTIN COMMANDS in man bash)
+
+bash-list-available-keybinds() {
+    bind -P | awk '/is not bound to any keys/ { next } { print }'
+}
 
 # recall: bind -x is like bind but keeps the current command typed out
 
@@ -196,65 +309,24 @@ paste-git-local-branches() {
     READLINE_POINT=$((READLINE_POINT + $branch_name_strlen + 1))
 }
 
-# need to reorganize to put all binds, aliases, and funcs in a better order.
-# ideally after settings
+################################ not yet sorted ################################
 
-bash-list-available-keybinds() {
-    bind -P | awk '/is not bound to any keys/ { next } { print }'
-}
-
-# (see bind section in SHELL BUILTIN COMMANDS in man bash)
-
-# Remember that PARAMETER EXPANSION in bash(1) has all the string operations and
-# whatnot
-
-# TODO wouldn't it be good to have an offline copy of these docs i can live_grep through?
-sc() {
-    xdg-open "https://www.shellcheck.net/wiki/SC$1"
-    # Also note that most docs are on their github:
-    # https://github.com/koalaman/shellcheck/wiki/Directive
-}
-# TODO why aren't we running shellcheck on this file?
-cppc() {
-    cppcheck --errorlist | grep -i $1
-    # now extract the msg field from it
-}
-
-# make and then cd into directory
-mcd() {
-    if [ $# -eq 1 ]; then
-        mkdir -p "$1"
-        cd "$1"
-    else
-        echo "Expected name of directory to make. Ex: 'mcd myproject'"
+alias 'fzf-with-preview'='fzf --preview="less {}"'
+alias 'fzfp'='fzf-with-preview'
+fzf-git-commits() {
+    # see 'FIELD INDEX EXPRESSION' in fzf(1) for explanation of the "{1}"
+    rev=$(git log --oneline --decorate --all | fzf --preview="git show {1}")
+    rev=$(echo "$rev" | awk '{print $1}')
+    if [ -z "$rev" ]; then
+        return
     fi
+    git rev-parse "$rev"
 }
 
-# eventually, i might want to use w3m instead of the default browser
-ddg() {
-    # xdg-open "https://duckduckgo.com/lite/?q=$@"
-    xdg-open "https://duckduckgo.com/?q=$@"
-}
-mdn() {
-    # this doesn't work lol 💀
-    xdg-open "https://developer.mozilla.org/en-US/search?q=$1"
-}
-ksearch() {
-    xdg-open "https://www.kernel.org/doc/html/latest/search.html?q=$1"
-}
-nixpkg() {
-    xdg-open "https://duckduckgo.com/?q=!nixpkg $@"
-}
-nixopt() {
-    xdg-open "https://search.nixos.org/options?channel=25.11&query=$1"
-}
+# don't overwrite files with the > redirect operator (use >| to forcefully redirect)
+set -o noclobber
 
-markthis() {
-    echo -e "\e[34m@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\e[0m"
-    echo -e "\e[32m@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\e[0m"
-}
-
-# open tmux on startup!!! we love tmux!!!
+# open tmux on startup!!! we love tmux!!! yippeee!!!
 if [ "$REMOTE" ]; then
     : # (noop)
 elif [ -z "$TMUX" ]; then
@@ -266,12 +338,6 @@ else
     # my machine on for several days. it's hard to remember where things are
     : # tmux set status off
 fi
-
-# check the "shopt" command section in bash(1) for more fun stuff
-# typing a directory name will cd you into it
-shopt -s autocd
-# correct minor mistakes with cd. this doesn't appear to stack with autocd :(
-shopt -s cdspell
 
 # for this section, check out the PROMPTING heading in bash(1)
 # different prompt so i remember when i'm on a remote machine
@@ -326,39 +392,6 @@ export FZF_DEFAULT_OPTS=" \
 --color=bg+:#363a4f,bg:#24273a,spinner:#f4dbd6,hl:#ed8796 \
 --color=fg:#cad3f5,header:#ed8796,info:#c6a0f6,pointer:#f4dbd6 \
 --color=marker:#f4dbd6,fg+:#cad3f5,prompt:#c6a0f6,hl+:#ed8796"
-
-# infinite history (based on https://stackoverflow.com/a/19533853/19130514)
-export HISTSIZE=
-export HISTFILESIZE=
-# WARN: you must comment out the definitions of HISTSIZE and HISTFILESIZE in
-# your bashrc! otherwise some shells might clear history (for some reason).
-# because of this, it's good to change the history file, just to be safe:
-export HISTFILE=~/.bash_history_infinite
-export HISTTIMEFORMAT='(%F %T)  '
-# can we add the current directory and other useful information to
-# histtimeformat? perhaps git branch? would be useful for dymaxion chronofilification
-
-# share tmux history throughout all tmux panes/windows/sessions. see these posts:
-# https://stackoverflow.com/questions/12247777/share-history-between-panes-windows
-# https://web.archive.org/web/20170104092506/http://briancarper.net/blog/248.html
-# WARN: this is very dangerous if you mindlessly up arrow or ctrl-p to run the
-# previous command. the previous command will change underneath you because of
-# activity in other shells.
-#
-# export PROMPT_COMMAND="history -a; history -n; $PROMPT_COMMAND"
-#
-# actually i'm deciding this should be manual
-shopt -s histappend
-export PROMPT_COMMAND="history -a; $PROMPT_COMMAND" # (you can search for "history -a" in bash(1) and it'll work)
-bash-sync-history() {
-    history -n
-}
-
-# fun bash facts: with the default value of HISTCONTROL (ignoreboth), you can
-# run a command with a space at the front to prevent it from appearing in
-# history. this is handy for dangerous commands that you don't want to
-# accidentally reuse. here is is though in case it's not the default
-export HISTCONTROL=ignoreboth
 
 # this is supposed to fix the terminal freezing and showing a ';' character,
 # then needed like seventeen ctrl+c inputs to unfreeze it. especially on WSL.
@@ -423,52 +456,6 @@ trash() {
     fi
 }
 
-# the classic "find | fzf" wombo combo
-SAM_F_MAX_DEPTH=5
-__f-implementation() {
-    if [ $# -eq 0 ]; then
-        f_starting_dir="."
-    else
-        f_starting_dir="$1"
-    fi
-    selected=$({
-        find "$f_starting_dir" \
-            -maxdepth "$SAM_F_MAX_DEPTH" \
-            -not -path "*/.git/*" \
-            -not -path "*/.stversions*" \
-            -not -name ".stfolder" \
-            2>/dev/null
-        # TODO this needs to be fixed so that f and F are properly differentiated, also depth and going across filesystems is weird
-        find "/mnt/sn570/kablam/" \
-            -maxdepth "$SAM_F_MAX_DEPTH" \
-            -not -path "*/.git/*" \
-            -not -path "*/.stversions*" \
-            -not -name ".stfolder" \
-            2>/dev/null
-        # more 'find' commands can go here
-    } | fzf --preview='test -d {} && ls {}; test -f {} && less {}' --preview-window=right,50%)
-    echo "$selected"
-}
-f () {
-    selected="$(__f-implementation $@)"
-    if [ -z "$selected" ]; then
-        return 1
-    fi
-    # use --dereference as to not mistreat symlinks as files
-    if [ "$(file --brief --dereference "$selected")" = "directory" ]; then
-        cd "$selected"
-    else
-        # eventually, it would be good to xdg-open any images, videos, and so on
-        nvim "$selected"
-    fi
-}
-alias F='f ~'
-# do i even use these?
-# alias C='f ..'
-# alias CC='f ../..'
-# alias CCC='f ../../..'
-# alias CCCC='f ../../../..'
-
 dotfiles_path="$(get-dotfiles-path)"
 dotfiles() {
     if [ $# -eq 0 ]; then
@@ -503,15 +490,7 @@ worktree-fzf() {
 }
 alias 'wfzf'='worktree-fzf'
 
-# todo: make a function analogous to the builtin 'help' that explains some of my
-# more common aliases/functions/scripts. add color tho. color pretty
-
-# note: nodejs on *some* package managers (apt, i'm looking at you) may be
-# really out of date. this breaks some LSPs. use this to get newer nodejs:
-# curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.0/install.sh | bash
-# nvm install 20
-
-
+# TODO rename all shell things to use snake case, it lets you use *# in vim
 
 # NOTE make sure you have ffmpeg installed to use yt-dlp.
 
