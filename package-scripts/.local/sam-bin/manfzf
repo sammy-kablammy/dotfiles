@@ -1,11 +1,7 @@
 #!/bin/sh
 
-# dear lord someone please take regexes away from me
-
-# recall that "find -regex" patterns must match the entire line (i.e. there's an
-# implicit ^...$ surrounding your pattern)
-find /usr/share/man -regextype posix-egrep -regex '/usr/share/man/man[1-8]/.*' |
-    sed 's/\/usr\/share\/man\/man[1-8]\///' |
-    fzf |
-    sed 's/\(.*\)\.\(.*\)\.gz/\2 \1/' |
-    xargs man
+all_manpages=$(apropos '')
+choice=$(echo "$all_manpages" | fzf --preview='man {1}')
+manpage=$(echo "$choice" | awk '{ print $1 }')
+section_number=$(echo "$choice" | awk '{ print $2 }' | sed 's/(\(.*\))/\1/')
+man "$section_number" "$manpage"

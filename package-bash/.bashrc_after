@@ -140,7 +140,6 @@ sc() {
     # Also note that most docs are on their github:
     # https://github.com/koalaman/shellcheck/wiki/Directive
 }
-# TODO why aren't we running shellcheck on this file?
 cppc() {
     cppcheck --errorlist | grep -i $1
 }
@@ -357,12 +356,10 @@ else
     export PS2="> "
 fi
 
-# TODO add number of background jobs to ps1, in case i forget i backgrounded
-# something
-
-# should probably just add timestamp to PS1. Can put it on the far right so it's
-# out of the way. Maybe there's a good use of `bind -x` with this to run
-# commands or something idk
+# consider adding number of background jobs to ps1, in case i forget i
+# backgrounded something
+#
+# include timestamp in PS1? can put it on the far right so it's out of the way.
 
 if [ -z "$TMUX" ]; then
     PS1="(no tmux) $PS1"
@@ -373,10 +370,6 @@ fi
 # installations can break
 export PROMPT_COMMAND="printf '\033]133;A\007'; $PROMPT_COMMAND"
 
-# TODO need bash completion of mn to match man, also reconcile manfzf with man and mn. what uses nvim and what uses default?
-# TODO you can just do apropos "" to list all manpages, no need to do the searchy wearchy thing
-# TODO fzf should preview the hovered manpage
-# TODO telescope has a manpage fuzzy finder, could also use that if you can get all sections working correctly
 alias 'mn'='man --all --pager="nvim +Man!"'
 mansearch() {
     if [ $# -eq 0 ]; then
