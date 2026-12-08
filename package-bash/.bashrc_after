@@ -2,18 +2,13 @@
 
 ################################################################################
 
-#                "Why not just put .bashrc in version control?"
-# I use this "after" file because I find it more portable. The default
-# $HOME/.bashrc changes a fair amount from machine to machine and I'd rather not
-# make this file conform to that. Machine-specific stuff just goes in .bashrc.
-
-# to link to this file from your local bashrc, add this:
+# link to this file at the bottom of the main bashrc:
 # if [ -f  $HOME/.bashrc_after ]; then
 #     source $HOME/.bashrc_after
 # fi
 
-# Based bashpillers can do "exec bash" to reload this file.
-# (Cringe version is "source $HOME/.bashrc")
+# based bashpillers can do "exec bash" to reload this file.
+# (cringe version is "source $HOME/.bashrc")
 
 ################################################################################
 
@@ -32,7 +27,7 @@ alias 'nv'='nvim'
 alias 'ls'='\ls --color=auto'
 alias 'll'='ls -lh'
 alias 'la'='ls -a'
-alias 'lt'='ls -lt' # doesn't seem to work with exa
+alias 'lt'='ls -lt'
 alias 'grep'='\grep --color=auto'
 alias 'egrep'='\egrep --color=auto'
 alias 'fgrep'='\fgrep --color=auto'
@@ -41,14 +36,11 @@ alias 'cp'='cp -i'
 alias 'rm'='rm -i'
 alias 'mv'='mv -i'
 alias 'mkdir'='mkdir -p'
-# alias 'symlink'='ln -s'
-# alias 'g'='git'
-# alias 'gc'='git -C'
 alias 'em'='emacs -nw'
 alias 'ap'='apropos'
 alias 'fzfp'='fzf --preview="less {}"'
 alias 'hist'='history | sed "s/[0-9]\+//" | sed "s/^\s*//" | nvim +"set buftype=nofile"'
-alias 'sizema'='du -sh ./* | sort -h' # list sizes of things in current directory
+alias 'sizema'='du -sh ./* | sort -h'
 alias 'peep'='nvim -R' # lol
 alias 'less'='less --LONG-PROMPT --ignore-case'
 # Do we need --clean? I would like colorscheme if possible
@@ -226,20 +218,6 @@ sc() {
 cppc() {
     cppcheck --errorlist | grep -i $1
     # now extract the msg field from it
-}
-
-# do i even use this?
-cl() {
-    cd "$1" && ls
-}
-
-# shorter pushd, suppresses the "dirs"-like message that pushd normally outputs
-pd() {
-    if [ -z "$1" ]; then
-        pushd "$HOME" 1>/dev/null
-    else
-        pushd "$1" 1>/dev/null
-    fi
 }
 
 # make and then cd into directory
