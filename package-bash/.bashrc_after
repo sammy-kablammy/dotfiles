@@ -64,6 +64,10 @@ alias "dps"="docker ps -as"
 alias 'k'='kubectl'
 alias 'gensecret'='openssl rand -hex 32'
 alias 'sudo-nvim'='sudo EDITOR=nvim visudo'
+alias 'dy'='nvim +Dymaxion'
+
+# (for cross-compiling rust on macos)
+alias 'cargo-linux'='cargo zigbuild --workspace --all-targets --target x86_64-unknown-linux-gnu'
 
 alias 'tarc'='tar czf'
 alias 'tarx'='tar xzfk'
@@ -225,6 +229,27 @@ f () {
     fi
 }
 alias F='f ~'
+
+export TRASH=~/.local/share/Trash/files
+trash() {
+    mkdir -p "$TRASH"
+    if [ "$(uname)" = "Darwin" ]; then
+        # mv doesn't support --backup, use a dumber version instead
+        mv -f "$@" "$TRASH"
+        return
+    fi
+    if [ "$1" = "-i" ] || [ "$1" = "--interactive" ]; then
+        shift
+        for file_to_trash in "$@"; do
+            read -p "trash: move '$file_to_trash' to trash? " response
+            if [ "$response" = "y" ] || [ "$response" = "Y" ]; then
+                mv --force --backup=numbered -t "$TRASH" "$file_to_trash"
+            fi
+        done
+    else
+        mv --force --backup=numbered -t "$TRASH" "$@"
+    fi
+}
 
 #################################### history ###################################
 
@@ -426,29 +451,6 @@ if [ -z "$XDG_CONFIG_HOME" ]; then
     export XDG_CONFIG_HOME=$HOME/.config/
 fi
 
-export TRASH=~/.local/share/Trash/files
-trash() {
-    mkdir -p "$TRASH"
-
-    if [ "$(uname)" = "Darwin" ]; then
-        # mv doesn't support --backup, use a dumber version instead
-        mv -f "$@" "$TRASH"
-        return
-    fi
-
-    if [ "$1" = "-i" ] || [ "$1" = "--interactive" ]; then
-        shift
-        for file_to_trash in "$@"; do
-            read -p "trash: move '$file_to_trash' to trash? " response
-            if [ "$response" = "y" ] || [ "$response" = "Y" ]; then
-                mv --force --backup=numbered -t "$TRASH" "$file_to_trash"
-            fi
-        done
-    else
-        mv --force --backup=numbered -t "$TRASH" "$@"
-    fi
-}
-
 dotfiles_path="$(get-dotfiles-path)"
 dotfiles() {
     if [ $# -eq 0 ]; then
@@ -483,10 +485,6 @@ worktree-fzf() {
 }
 alias 'wfzf'='worktree-fzf'
 
-# TODO rename all shell things to use snake case, it lets you use *# in vim
-
-# NOTE make sure you have ffmpeg installed to use yt-dlp.
-
 # A download archive file can be backed up to all my devices via cron. This is
 # pretty useful to have (in case I lose the actual videos) while not taking up
 # countless gigabytes of video across several devices. However, I don't use an
@@ -494,11 +492,11 @@ alias 'wfzf'='worktree-fzf'
 # archive and from the filesystem. Besides, 'ls > archive.txt' on a cronjob is
 # basically the same thing if not more useful.
 export YTDLP_DOWNLOAD_DIR="/home/sam/kablam/public/ytdlp"
+# NOTE make sure you have ffmpeg installed to use yt-dlp
 alias "yt-dlp-video"="yt-dlp --embed-metadata --embed-subs --embed-thumbnail --sponsorblock-mark all -o $YTDLP_DOWNLOAD_DIR/'[%(id)s] %(title)s.%(ext)s'"
 alias 'yt-dlp-audio'='yt-dlp --embed-metadata --extract-audio'
 
-# TODO make the tmux versions just call these, these can be used both in tmux
-# and manually, so they're more general
+# TODO find a way to make the tmux versions call these
 alias "B"="$EDITOR $HOME/.bashrc_after"
 alias "G"="$EDITOR $XDG_CONFIG_HOME/git/config"
 alias "T"="$EDITOR $XDG_CONFIG_HOME/tmux/tmux.conf"
@@ -508,12 +506,5 @@ alias "N"="nvim +'norm G' $HOME/notes.md"
 # Could also use ? in addition to Q
 alias "Q"="$EDITOR $(get-dotfiles-path)/quickref.md"
 alias "BB"="cd $HOME/.local/sam-bin/"
-
-alias dy='nvim +Dymaxion'
-
-# for cross-compiling rust on macos
-alias 'cargo-linux'='cargo zigbuild --workspace --all-targets --target x86_64-unknown-linux-gnu'
-
-# TODO export more things so they're usable from vim ! cmdline
 
 # vim: filetype=bash
