@@ -76,12 +76,8 @@ alias "gt"="go test ./... | sed 's/^ok/\o033[32mOK\o033[0m/; s/^FAIL/\o033[31mFA
 alias "dps"="docker ps -as"
 alias 'mkx'='chmod ugo+x'
 alias 'devicetree-decompile'='dtc -I dtb -O dts'
-alias 'delete-the-fucking-zone-identifiers-windows-you-stupid-piece-of-garbage'='rm -i *:Zone.Identifier'
 alias 'k'='kubectl'
 alias 'gensecret'='openssl rand -hex 32'
-# Fix 'Exec format error' from windows programs (like explorer.exe) on WSL:
-# sudo -s and add this to crontab so you don't have to run this all the time
-alias 'wsl-fix-bin'='sudo systemctl restart systemd-binfmt'
 
 edit-script() {
     $EDITOR $(which $*)
@@ -149,9 +145,12 @@ set -o noclobber
 if [ -n "$WSL_DISTRO_NAME" ]; then
     # Historically on WSL, I used the wslu package to get `wslview`, which is
     # similar to xdg-open. But the version in apt is apparently broken or
-    # something? Just use explorer.exe instead.
+    # something? Just use explorer.exe instead. or better yet, don't use windows
     alias 'xdg-open'='explorer.exe'
-    # NOTE: when wsl exes break, use 'sudo systemctl restart systemd-binfmt'
+    alias 'delete-the-fucking-zone-identifiers-windows-you-stupid-piece-of-garbage'='rm -i *:Zone.Identifier'
+    # Fix 'Exec format error' from windows programs (like explorer.exe) on WSL:
+    # sudo -s and add this to crontab so you don't have to run this all the time
+    alias 'wsl-fix-bin'='sudo systemctl restart systemd-binfmt'
 elif [ "$(uname)" = "Darwin" ]; then
     alias 'xdg-open'='open'
 fi
