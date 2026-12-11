@@ -214,9 +214,7 @@ __f-implementation() {
     echo "$selected"
 }
 f () {
-    # TODO remove the $@ here, then test that. i don't use this functionality,
-    # and it's causing my m.2 drive to always appear, even in local 'f' searches
-    selected="$(__f-implementation $@)"
+    selected="$(__f-implementation)"
     if [ -z "$selected" ]; then
         return 1
     fi
@@ -228,7 +226,7 @@ f () {
         nvim "$selected"
     fi
 }
-alias F='f ~'
+alias F='__f-implementation ~'
 
 export TRASH=~/.local/share/Trash/files
 trash() {
